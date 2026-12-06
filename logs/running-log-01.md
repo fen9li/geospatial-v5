@@ -1,10 +1,7 @@
 # Configure `docker/.env` and `certs`
 
 ```bash
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ cp docker/.env.example docker/.env
-
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ ls -la docker/
 total 15
 drwxr-xr-x 1 fli 1049089    0 Dec  6 16:30 ./
@@ -15,7 +12,6 @@ drwxr-xr-x 1 fli 1049089    0 Dec  6 16:28 ../
 -rw-r--r-- 1 fli 1049089  491 Dec  6 16:27 docker-compose-corp.yml
 
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ ls -la certs/corporate/
 total 8
 drwxr-xr-x 1 fli 1049089    0 Dec  6 16:28 ./
@@ -23,14 +19,12 @@ drwxr-xr-x 1 fli 1049089    0 Dec  6 16:28 ../
 -rw-r--r-- 1 fli 1049089 2834 Apr 17  2026 intermediate-ca.crt
 -rw-r--r-- 1 fli 1049089 1826 Apr 17  2026 root-ca.crt
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $
 ```
 
 # Pre-process OSRM Data (Australia)
 
 ```bash
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ bash setup-osrm-au.sh --corp
 Checking for map data...
 Map data not found locally. Downloading from Geofabrik (~1-2GB)...
@@ -48,14 +42,12 @@ Map data not found locally. Downloading from Geofabrik (~1-2GB)...
 OSRM preprocessing complete.
 Start services: docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml up -d --build
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $
 ```
 
 # Build the Docker Images & run the Test Suite
 
 ```bash
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml build --no-cache
 #1 [internal] load local bake definitions
 #1 reading from stdin 2.03kB done
@@ -73,8 +65,6 @@ $ docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml 
  ✔ Image docker-agent-api      Built                                                                               61.2s
  ✔ Image docker-agent-api-test Built                                                                               61.2s
 
-
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml run --rm agent-api-test
 [+]  2/2t 2/22
  ✔ Container ollama     Running                                                                                     0.0s
@@ -142,14 +132,12 @@ tests/test_tool_route.py::test_route_tool_in_registry[asyncio] PASSED           
 
 ============================================ 30 passed, 5 skipped in 0.75s =============================================
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $
 ```
 
 # Start the Platform
 
 ```bash
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml up -d
 [+] up 6/6
  ✔ Container ollama                  Healthy                                                                        0.7s
@@ -159,7 +147,6 @@ $ docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml 
  ✔ Container agent_api               Started                                                                        1.0s
  ✔ Container docker-agent-api-test-1 Started                                                                        0.9s
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ docker compose -f docker/docker-compose.yml -f docker/docker-compose-corp.yml ps
 NAME         IMAGE                    COMMAND                  SERVICE     CREATED         STATUS                   PORTS
 agent_api    docker-agent-api         "uvicorn app.main:ap…"   agent-api   6 seconds ago   Up 5 seconds             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
@@ -168,14 +155,12 @@ osrm         osrm/osrm-backend        "osrm-routed --algor…"   osrm        6 s
 pgadmin      dpage/pgadmin4           "/entrypoint.sh"         pgadmin     6 seconds ago   Up 5 seconds             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
 postgis_db   postgis/postgis:16-3.4   "docker-entrypoint.s…"   postgis     3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $
 ```
 
 # Verify the Routing Engine
 
 ```bash
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ curl "http://localhost:5000/route/v1/driving/144.9631,-37.8136;144.9796,-37.8640?overview=false" | jq .
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -221,14 +206,12 @@ $ curl "http://localhost:5000/route/v1/driving/144.9631,-37.8136;144.9796,-37.86
   ]
 }
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $
 ```
 
 # Integration Testing
 
 ```bash
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $ bash run-integration-tests.sh --corp
 =================================================
 Building images
@@ -513,6 +496,5 @@ Tearing down integration environment...
  ✔ Container postgis_db              Removed                                                                        0.4s
  ✔ Network docker_default            Removed                                                                        0.3s
 
-fli@OV7000NN730 MINGW64 ~/github/geospatial-v5 (add-running-log)
 $
 ```
