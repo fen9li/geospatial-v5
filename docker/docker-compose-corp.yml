@@ -1,0 +1,17 @@
+# Apply after docker-compose.yml on laptops using corporate TLS inspection.
+services:
+  agent-api:
+    build:
+      dockerfile: Dockerfile.corp
+      additional_contexts:
+        corporate-certs: ../certs/corporate
+  agent-api-test:
+    build:
+      dockerfile: Dockerfile.corp
+      additional_contexts:
+        corporate-certs: ../certs/corporate
+  ollama:
+    build:
+      dockerfile: services/ollama/Dockerfile.corp
+      additional_contexts:
+        corporate-certs: ../certs/corporate

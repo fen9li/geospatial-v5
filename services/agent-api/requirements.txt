@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+asyncpg
+requests
+langchain
+langchain-ollama
+langgraph
