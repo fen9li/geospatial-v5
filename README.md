@@ -25,6 +25,19 @@ First, download and process the OpenStreetMap data for Australia. This step requ
 bash setup-osrm-au.sh
 ```
 
+On a corporate network, first place the PEM-encoded `root-ca.crt` and `intermediate-ca.crt` files in the Git-ignored `certs/corporate/` directory, then run:
+
+```bash
+bash setup-osrm-au.sh --corp
+```
+
+The default command uses curl's normal public CA trust. Corporate mode supplies a temporary bundle of the two local CA files via `--cacert`. Both modes verify TLS certificates; neither disables verification. Corporate mode requires both certificate files, even if map data is already present. When curl uses Windows Schannel, corporate mode adds `--ssl-revoke-best-effort`: missing or offline revocation lists are tolerated, while certificate chain and hostname verification remain enabled. This relaxes revocation checking when status cannot be obtained; it does not accept a certificate known to be revoked. Other TLS backends and default mode are unchanged.
+
+Downloads fail on HTTP errors and are saved to a temporary file before being moved into place. Geofabrik HTTP redirects to `download.geofabrik.de` are upgraded to HTTPS before requesting them; other non-HTTPS redirects are rejected. Redirects are limited to ten requests. Failed or interrupted downloads are cleaned up. Existing nonempty map files are reused; if a previous run of the old script left an incomplete file, move it aside before retrying. The script resolves paths from its own directory and supports Git Bash on Windows.
+
+The script runs curl on the host and OSRM through `docker run`; the Compose corporate override does not configure either operation. Docker image pulls require Docker Desktop/the Docker daemon to trust your corporate CA separately if your network requires it.
+
+
 ### 2. Build the Docker Images
 The default Dockerfiles use public CA trust and contain no corporate certificate setup. Volunteers can build and run with just `docker compose -f docker/docker-compose.yml up -d --build` after completing the data, volume, and model setup below.
 
@@ -68,7 +81,7 @@ $ docker compose -f docker/docker-compose.yml run --rm agent-api-test
 external volume "ollama_data" not found
 
 What's next:
-    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+    Debug this Compose error with Gordon Ã¢â€ â€™ docker ai "help me fix this compose error"
 
 $
 ```
